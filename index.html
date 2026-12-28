@@ -40,7 +40,7 @@ nav{display:flex;align-items:center;gap:26px}nav a:not(.btn){text-decoration:non
 #menu{display:none}
 @media(max-width:820px){#menu{display:inline-flex;padding:0 20px;min-height:44px}nav{display:none;position:absolute;inset:100% 0 auto;background:var(--sand);flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 22px;border-bottom:1px solid var(--line)}nav.open{display:flex}nav .btn{margin-top:12px;justify-content:center}}
 </style>
-<div class="note">Website concept by Kartscale. Upcoming events are samples and photos are AI made placeholders.</div>
+<div class="note">Website concept by Kartscale. Upcoming events are samples. Photos and videos are AI made placeholders.</div>
 <header><div class="in">
 <a class="logo" href="#home">Swa <small>Wellness</small></a>
 <button class="btn line" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -73,7 +73,19 @@ nav{display:flex;align-items:center;gap:26px}nav a:not(.btn){text-decoration:non
 <figure><img src="img/yoga.jpg" alt="Three people in seated meditation"><h3>Time to slow down</h3><p>Movement, breath and quiet, at your own pace.</p></figure>
 </div></div></div>
 
-<div class="band"><div class="in two"><div><h2>Our first edition, The Art of Well&#8209;being</h2><p>On 4 December 2026, guests met at The Wellness Co. in Banjara Hills for doctor consultations, therapies and conversation, with Sharmila Yoga Zone as a partner.</p><a class="btn" href="#event-first-edition">Look back at the day</a></div><img src="img/still.jpg" alt="Frangipani in a bowl of water beside tea and a notebook" style="border-radius:4px;aspect-ratio:3/2"></div></div>
+<style>
+.watch{display:grid;grid-template-columns:1.778fr .8fr .8fr;gap:16px;margin-top:28px}.film{position:relative}.film video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:var(--wall)}.film .row{position:absolute;left:16px;bottom:16px;right:16px}.film .btn{min-height:44px;padding:0 20px}
+.tile{position:relative;display:block;width:100%;padding:0;border:0;border-radius:4px;overflow:hidden;background:var(--wall);cursor:pointer;font:700 16px Lato,sans-serif;color:#fff6e8;text-align:left}.tile img{height:100%;transition:transform .5s}.tile:hover img{transform:scale(1.04)}
+.tile.vid::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0000 50%,#171c08c9)}.tile.vid::after{content:"";position:absolute;z-index:2;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:#f6eddd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23343d16'/%3E%3C/svg%3E") center/34px no-repeat}.tile span{position:absolute;z-index:2;left:16px;right:16px;bottom:14px}
+.watch .tile{aspect-ratio:4/5}@media(max-width:760px){.watch{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.film{grid-column:1/-1}}
+</style>
+<div class="band"><div class="in"><h2>Watch a morning with Swa</h2><p>A little of the conversation, calm and care that fill our gatherings.</p><div class="watch">
+<div class="film"><video id="film" src="video/film.mp4" poster="img/hero.jpg" muted loop playsinline preload="none" aria-label="Short film of a Swa gathering"></video><div class="row"><button class="btn lite" data-play="video/film.mp4" data-poster="img/hero.jpg" data-alt="A morning with Swa">Watch the film</button><button class="btn" id="filmtoggle">Play</button></div></div>
+<button class="tile vid" data-play="video/yoga.mp4" data-poster="img/yoga.jpg" data-alt="Finding stillness"><img src="img/yoga.jpg" alt=""><span>Finding stillness</span></button>
+<button class="tile vid" data-play="video/therapy.mp4" data-poster="img/therapy.jpg" data-alt="Inside a therapy"><img src="img/therapy.jpg" alt=""><span>Inside a therapy</span></button>
+</div></div></div>
+
+<div class="band" style="padding-top:0"><div class="in two"><div><h2>Our first edition, The Art of Well&#8209;being</h2><p>On 4 December 2026, guests met at The Wellness Co. in Banjara Hills for doctor consultations, therapies and conversation, with Sharmila Yoga Zone as a partner.</p><a class="btn" href="#event-first-edition">Look back at the day</a></div><img src="img/still.jpg" alt="Frangipani in a bowl of water beside tea and a notebook" style="border-radius:4px;aspect-ratio:3/2"></div></div>
 
 <style>.split{display:grid;grid-template-columns:1fr 1fr}.split>img{height:100%;min-height:420px}.split>div{padding:clamp(48px,7vw,100px) max(5vw,18px)}@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.split>img{min-height:0;aspect-ratio:3/2}}</style>
 <div class="split rose"><img src="img/gifts.jpg" alt="Hands arranging gift boxes at an event table"><div><h2>Bring your brand into the room</h2><p>We work with wellness, food, beauty and lifestyle brands that our community would genuinely enjoy.</p><a class="btn lite" href="#collab">Collab with us</a></div></div>
@@ -99,7 +111,8 @@ nav{display:flex;align-items:center;gap:26px}nav a:not(.btn){text-decoration:non
 
 <section data-view="event"><style>
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0}.facts dt{color:#d5cfb4;font-size:15px}.facts dd{margin:4px 0 0;font:400 23px/1.25 "Playfair Display",serif}
-.incl{list-style:none;margin:0;padding:0}.incl li{border-top:1px solid var(--line);padding:15px 0;font-size:18px}.evimg{height:clamp(280px,48vw,580px);object-position:50% 24%}
+.incl{list-style:none;margin:0;padding:0}.incl li{border-top:1px solid var(--line);padding:15px 0;font-size:18px}.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.gal .tile{aspect-ratio:4/3}.galbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}.galbar .btn[aria-pressed=false]{background:none;color:var(--olive);border-color:var(--olive)}@media(max-width:760px){.gal .tile span{display:none}.gal .tile.vid::after{width:46px;height:46px;margin:-23px;background-size:26px}.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.evimg{height:clamp(280px,48vw,580px);object-position:50% 24%}
 @media(max-width:620px){.facts{grid-template-columns:minmax(0,1fr)}}
 </style><div id="detail"></div></section>
 
@@ -140,6 +153,10 @@ dialog{border:0;border-radius:6px;padding:34px;max-width:min(480px,92vw);backgro
 <div><h2>Help and policy</h2><ul><li><a href="#faqs">FAQs</a></li><li><a href="#refunds">Cancellations and refunds</a></li><li><a href="#health">Health and safety</a></li><li><a href="#privacy">Privacy policy</a></li><li><a href="#terms">Terms of use</a></li></ul></div>
 <div><h2>Contact</h2><address><p><span>Phone</span><a href="tel:+918790005971">+91 87900 05971</a></p><p><span>Instagram</span><a href="https://www.instagram.com/swawellness">@swawellness</a></p><p><span>Email</span>To be added by Swa</p><p><span>City</span>Hyderabad, Telangana, India</p></address></div>
 </div><div class="end"><p>© 2026 Swa Wellness</p><p>Founded by Prachi Patodia Saraf</p></div></div></footer>
+<style>
+#view{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:#12160a;color:#f6eddd}#view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}#view .bar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px}#view .btn{min-height:44px;padding:0 20px}#stage{display:grid;place-items:center;padding:0 18px;min-height:0}#stage img,#stage video{width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:4px}#stage>*{min-height:0}
+</style>
+<dialog id="view" aria-label="Photo and video viewer"><div class="bar"><span id="vcount"></span><button class="btn lite" id="vclose">Close</button></div><div id="stage"></div><div class="bar"><button class="btn line" id="vprev">Previous</button><span id="vcap" style="text-align:center"></span><button class="btn line" id="vnext">Next</button></div></dialog>
 <dialog id="book" aria-labelledby="btitle"><h3 id="btitle"></h3><p id="bwhen" class="when"></p><p>In this concept, booking stops here. On the live site, this button opens the event on your booking platform in a new tab.</p><button class="btn" id="bclose">Back to the site</button></dialog>
 
 <script>
@@ -155,12 +172,37 @@ const past=e=>new Date(e.end)<new Date(),day=e=>new Date(e.start).toLocaleDateSt
 const up=()=>events.filter(e=>!past(e)).sort((a,b)=>a.start<b.start?-1:1),old=()=>events.filter(past).sort((a,b)=>a.start<b.start?1:-1);
 const none='<h2>New dates are on the way</h2><p>Join the list below and you will hear first.</p>';
 const bookBtn=(e,c='')=>`<button class="btn ${c}" data-book="${e.id}">Book now</button>`;
+// Gallery: photos and videos for each event, added by the Swa team after the day.
+const P=(src,alt)=>({src:`img/${src}.jpg`,alt}),V=(src,poster,alt)=>({video:`video/${src}.mp4`,src:`img/${poster}.jpg`,alt});
+const galleries={
+ 'event-first-edition':[V('film','talk','Highlights of the day'),P('talk-speaker','Talking through personal goals'),P('talk-guests','Guests listening in'),V('therapy','therapy','Red light therapy'),P('gifts-bottles','Gifts for guests'),P('talk','The morning circle'),P('gifts','Wrapping up a gift'),V('yoga','yoga','A quiet moment together'),P('still','Tea and time to reflect')],
+ 'event-second-edition':[V('film','hero','A morning with Swa'),P('talk','Conversation with an expert'),P('therapy','Guided therapies')],
+ 'event-morning-movement':[V('yoga','yoga','Finding stillness'),V('tea','tea-tray','Tea after practice'),P('yoga-calm','Guided breathing')]
+};
+let shown=[],at=0;
+const show=i=>{at=(i+shown.length)%shown.length;const m=shown[at],el=document.createElement(m.video?'video':'img');
+ if(m.video){el.controls=el.playsInline=el.autoplay=true;el.muted=true;el.loop=true;el.poster=m.src;el.src=m.video}else{el.src=m.src;el.alt=m.alt}
+ $('#stage').replaceChildren(el);$('#vcap').textContent=m.alt;$('#vcount').textContent=shown.length>1?`${at+1} of ${shown.length}`:'';
+ $('#vprev').style.visibility=$('#vnext').style.visibility=shown.length>1?'':'hidden'};
+const openView=(items,i)=>{shown=items;$('#film').pause();$('#view').showModal();show(i)};
+$('#vprev').onclick=()=>show(at-1);$('#vnext').onclick=()=>show(at+1);$('#vclose').onclick=()=>$('#view').close();
+$('#view').addEventListener('close',()=>$('#stage').replaceChildren());
+$('#view').addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO'||shown.length<2)return;if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+const film=$('#film'),ft=$('#filmtoggle');let held=matchMedia('(prefers-reduced-motion:reduce)').matches;
+film.onplay=()=>ft.textContent='Pause';film.onpause=()=>ft.textContent='Play';
+ft.onclick=()=>{held=!film.paused;held?film.pause():film.play().catch(()=>{})};
+const filmWatch=new IntersectionObserver(([x])=>{x.isIntersecting&&!held&&!$('#view').open?film.play().catch(()=>{}):film.pause()},{threshold:.4});filmWatch.observe(film);
+const gallery=(e,kind)=>{const all=galleries[e.id]||[],items=all.filter(m=>kind==='all'||(kind==='videos')===!!m.video);
+ $('#gal').innerHTML=items.map((m,i)=>`<button class="tile ${m.video?'vid':''}" data-i="${i}" aria-label="Open ${m.video?'video':'photo'}: ${m.alt}"><img src="${m.src}" alt="">${m.video?`<span>${m.alt}</span>`:''}</button>`).join('');
+ $('#gal').onclick=v=>{const b=v.target.closest('[data-i]');if(b)openView(items,+b.dataset.i)};
+ $$('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===kind))};
+const galleryBlock=e=>`<div class="band" style="padding-top:0"><div class="in"><h2>${past(e)?'Photos and videos':'A glimpse of what to expect'}</h2><p>${past(e)?'Placeholders for now. Swa’s own photos and videos from the day will go here.':'Sample photos and videos for this concept.'}</p>${past(e)?'<div class="galbar"><button class="btn" data-kind="all">All</button><button class="btn" data-kind="photos">Photos</button><button class="btn" data-kind="videos">Videos</button></div>':''}<div class="gal" id="gal"></div></div></div>`;
 let tab='up';
 const list=()=>{const l=tab==='up'?up():old();$('#tabup').setAttribute('aria-pressed',tab==='up');$('#tabpast').setAttribute('aria-pressed',tab!=='up');
- $('#list').innerHTML=l.map(e=>`<article class="ev"><a href="#${e.id}" tabindex="-1"><img src="img/${e.img}.jpg" alt="${e.alt}"></a><div><p class="when">${day(e)}</p><h2>${e.title}</h2><p>${e.time}, ${e.place}</p><p>${e.text}</p><div class="row">${past(e)?'':bookBtn(e)}<a class="btn line" href="#${e.id}">${past(e)?'Look back':'Details'}</a></div></div></article>`).join('')||none};
+ $('#list').innerHTML=l.map(e=>`<article class="ev"><a href="#${e.id}" tabindex="-1"><img src="img/${e.img}.jpg" alt="${e.alt}"></a><div><p class="when">${day(e)}</p><h2>${e.title}</h2><p>${e.time}, ${e.place}</p><p>${e.text}</p><div class="row">${past(e)?'':bookBtn(e)}<a class="btn line" href="#${e.id}">${past(e)?'Photos and videos':'Details'}</a></div></div></article>`).join('')||none};
 const n=up()[0];
 $('#next').innerHTML=n?`<div class="in"><div><h2>${n.title}</h2><p>${day(n)}, ${n.place}</p></div><div class="row">${bookBtn(n,'lite')}<a class="btn line" href="#${n.id}">Details</a></div></div>`:`<div class="in"><div>${none}</div></div>`;
-const detail=e=>{const p=past(e);$('#detail').innerHTML=`<img class="evimg" src="img/${e.img}.jpg" alt="${e.alt}"><div class="band dark" style="padding-block:44px"><div class="in"><h1>${e.title}</h1><dl class="facts"><div><dt>Date</dt><dd>${day(e)}</dd></div><div><dt>Time</dt><dd>${e.time}</dd></div><div><dt>Place</dt><dd>${e.place}</dd></div></dl></div></div><div class="band"><div class="in two" style="align-items:start"><div><h2>${p?'The day in short':'About this gathering'}</h2><p>${e.text}</p>${p?'<p>This event has ended. Thank you to everyone who came.</p><a class="btn" href="#events">See upcoming events</a>':bookBtn(e)}</div><div><h3>${p?'What was on offer':'What is included'}</h3><ul class="incl">${e.list.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>`};
+const detail=e=>{const p=past(e);$('#detail').innerHTML=`<img class="evimg" src="img/${e.img}.jpg" alt="${e.alt}"><div class="band dark" style="padding-block:44px"><div class="in"><h1>${e.title}</h1><dl class="facts"><div><dt>Date</dt><dd>${day(e)}</dd></div><div><dt>Time</dt><dd>${e.time}</dd></div><div><dt>Place</dt><dd>${e.place}</dd></div></dl></div></div><div class="band"><div class="in two" style="align-items:start"><div><h2>${p?'The day in short':'About this gathering'}</h2><p>${e.text}</p>${p?'<p>This event has ended. Thank you to everyone who came.</p><a class="btn" href="#events">See upcoming events</a>':bookBtn(e)}</div><div><h3>${p?'What was on offer':'What is included'}</h3><ul class="incl">${e.list.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>`+galleryBlock(e);gallery(e,'all');$$('[data-kind]').forEach(b=>b.onclick=()=>gallery(e,b.dataset.kind))};
 const policies={
  refunds:['Cancellations and refunds',[['If you cancel','The notice period and refund amount for each event will be shown here and on the booking page before you pay.'],['If we cancel or move an event','We will tell everyone who has booked, and explain the choices for a new date or a refund.'],['How to ask','Send us your name, the event and your booking reference through the contact page.']]],
  health:['Health and safety',[['Not a replacement for medical care','Our gatherings are for learning and experience. They do not diagnose or treat any condition.'],['Before you try a therapy','Some therapies do not suit everyone. If you are pregnant, have a medical condition, have an implant or take regular medicine, speak to your doctor first and tell the team on the day.'],['You can always say no','Every therapy and activity is optional, and you can stop at any time.']]],
@@ -175,7 +217,7 @@ const route=first=>{const h=location.hash.slice(1),e=events.find(x=>x.id===h),po
 addEventListener('hashchange',route);route(true);
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
 $('#tabup').onclick=()=>{tab='up';list()};$('#tabpast').onclick=()=>{tab='past';list()};
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-book]'),j=ev.target.closest('[data-jump]'),a=ev.target.closest('a[href^="#"]');
+document.addEventListener('click',ev=>{const pv=ev.target.closest('[data-play]');if(pv)return openView([{video:pv.dataset.play,src:pv.dataset.poster,alt:pv.dataset.alt}],0);const b=ev.target.closest('[data-book]'),j=ev.target.closest('[data-jump]'),a=ev.target.closest('a[href^="#"]');
  if(b){const e=events.find(x=>x.id===b.dataset.book);$('#btitle').textContent=e.title;$('#bwhen').textContent=day(e)+', '+e.time;$('#book').showModal()}
  else if(j){ev.preventDefault();$('#'+j.dataset.jump).scrollIntoView({block:'center'});$('#cname').focus({preventScroll:true})}
  else if(a&&a.getAttribute('href')===location.hash){if(location.hash==='#faqs')$('#faq').scrollIntoView();else scrollTo(0,0);$('#nav').classList.remove('open')}});
